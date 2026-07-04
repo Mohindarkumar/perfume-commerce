@@ -1,0 +1,206 @@
+/**
+ * Design tokens — derived from the brand identity concept:
+ * an obsidian-and-brass "boutique noir" fragrance house — smoked glass,
+ * aged brass caps, bone-paper packaging, oxblood wax seals.
+ * Every color in the app must resolve through these tokens. No hardcoded hex.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Core brand palette (raw values — do not consume directly, use semantic vars below) */
+  --palette-obsidian-950: #0b0a0c;
+  --palette-obsidian-900: #131114;
+  --palette-obsidian-800: #1e1b1f;
+  --palette-obsidian-700: #2c2830;
+  --palette-espresso-600: #453b36;
+  --palette-bone-50: #faf8f4;
+  --palette-bone-100: #f4efe6;
+  --palette-bone-200: #e9e0d1;
+  --palette-bone-300: #d8cab0;
+  --palette-brass-400: #c6a45e;
+  --palette-brass-500: #b08d47;
+  --palette-brass-600: #8f7038;
+  --palette-oxblood-500: #6e2a32;
+  --palette-oxblood-400: #8a3c44;
+  --palette-sage-500: #6b8e6b;
+  --palette-amber-500: #c99a3d;
+  --palette-brick-500: #a6453d;
+
+  /* Semantic tokens — light theme (default) */
+  --color-background: var(--palette-bone-50);
+  --color-surface: #ffffff;
+  --color-surface-raised: var(--palette-bone-100);
+  --color-primary: var(--palette-obsidian-950);
+  --color-primary-foreground: var(--palette-bone-50);
+  --color-secondary: var(--palette-espresso-600);
+  --color-secondary-foreground: var(--palette-bone-50);
+  --color-accent: var(--palette-brass-500);
+  --color-accent-foreground: var(--palette-obsidian-950);
+  --color-accent-muted: var(--palette-bone-200);
+  --color-neutral: var(--palette-bone-300);
+  --color-neutral-foreground: var(--palette-espresso-600);
+  --color-text: var(--palette-obsidian-900);
+  --color-text-muted: var(--palette-espresso-600);
+  --color-text-inverse: var(--palette-bone-50);
+  --color-border: color-mix(in oklab, var(--palette-obsidian-950) 12%, transparent);
+  --color-border-strong: color-mix(in oklab, var(--palette-obsidian-950) 24%, transparent);
+  --color-hover: color-mix(in oklab, var(--color-accent) 12%, transparent);
+  --color-active: color-mix(in oklab, var(--color-accent) 22%, transparent);
+  --color-focus-ring: var(--palette-brass-500);
+  --color-success: var(--palette-sage-500);
+  --color-warning: var(--palette-amber-500);
+  --color-error: var(--palette-brick-500);
+  --color-highlight: var(--palette-oxblood-500);
+
+  --gradient-hero: radial-gradient(
+      120% 120% at 50% 0%,
+      color-mix(in oklab, var(--palette-brass-500) 18%, transparent) 0%,
+      transparent 60%
+    ),
+    linear-gradient(180deg, var(--palette-obsidian-950) 0%, var(--palette-obsidian-900) 100%);
+  --gradient-accent-sweep: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in oklab, var(--palette-brass-400) 55%, transparent) 50%,
+    transparent 80%
+  );
+  --gradient-surface-mesh: radial-gradient(
+      80% 60% at 10% 10%,
+      color-mix(in oklab, var(--palette-brass-500) 10%, transparent) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      70% 60% at 90% 30%,
+      color-mix(in oklab, var(--palette-oxblood-500) 8%, transparent) 0%,
+      transparent 55%
+    );
+
+  --shadow-color: 20 14 10;
+  --shadow-soft: 0 1px 2px rgb(var(--shadow-color) / 0.04), 0 2px 8px rgb(var(--shadow-color) / 0.06);
+  --shadow-elevated: 0 4px 16px rgb(var(--shadow-color) / 0.08), 0 12px 32px rgb(var(--shadow-color) / 0.1);
+  --shadow-luxe: 0 8px 30px rgb(var(--shadow-color) / 0.12), 0 24px 60px rgb(var(--shadow-color) / 0.14);
+  --shadow-glow-accent: 0 0 0 1px color-mix(in oklab, var(--palette-brass-500) 40%, transparent),
+    0 8px 24px color-mix(in oklab, var(--palette-brass-500) 25%, transparent);
+
+  --font-display: 'Cormorant Garamond', 'Playfair Display', ui-serif, Georgia, serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 999px;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 200ms;
+  --duration-base: 450ms;
+  --duration-slow: 900ms;
+  --duration-cinematic: 1600ms;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-background: var(--palette-obsidian-950);
+  --color-surface: var(--palette-obsidian-900);
+  --color-surface-raised: var(--palette-obsidian-800);
+  --color-primary: var(--palette-bone-50);
+  --color-primary-foreground: var(--palette-obsidian-950);
+  --color-secondary: var(--palette-bone-200);
+  --color-secondary-foreground: var(--palette-obsidian-950);
+  --color-accent: var(--palette-brass-400);
+  --color-accent-foreground: var(--palette-obsidian-950);
+  --color-accent-muted: var(--palette-obsidian-700);
+  --color-neutral: var(--palette-obsidian-700);
+  --color-neutral-foreground: var(--palette-bone-200);
+  --color-text: var(--palette-bone-50);
+  --color-text-muted: var(--palette-bone-300);
+  --color-text-inverse: var(--palette-obsidian-950);
+  --color-border: color-mix(in oklab, var(--palette-bone-50) 14%, transparent);
+  --color-border-strong: color-mix(in oklab, var(--palette-bone-50) 26%, transparent);
+  --color-hover: color-mix(in oklab, var(--color-accent) 16%, transparent);
+  --color-active: color-mix(in oklab, var(--color-accent) 28%, transparent);
+  --color-focus-ring: var(--palette-brass-400);
+  --color-success: var(--palette-sage-500);
+  --color-warning: var(--palette-amber-500);
+  --color-error: #d97b73;
+  --color-highlight: var(--palette-oxblood-400);
+
+  --shadow-color: 0 0 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --color-background: var(--palette-obsidian-950);
+    --color-surface: var(--palette-obsidian-900);
+    --color-surface-raised: var(--palette-obsidian-800);
+    --color-primary: var(--palette-bone-50);
+    --color-primary-foreground: var(--palette-obsidian-950);
+    --color-secondary: var(--palette-bone-200);
+    --color-secondary-foreground: var(--palette-obsidian-950);
+    --color-accent: var(--palette-brass-400);
+    --color-accent-foreground: var(--palette-obsidian-950);
+    --color-accent-muted: var(--palette-obsidian-700);
+    --color-neutral: var(--palette-obsidian-700);
+    --color-neutral-foreground: var(--palette-bone-200);
+    --color-text: var(--palette-bone-50);
+    --color-text-muted: var(--palette-bone-300);
+    --color-text-inverse: var(--palette-obsidian-950);
+    --color-border: color-mix(in oklab, var(--palette-bone-50) 14%, transparent);
+    --color-border-strong: color-mix(in oklab, var(--palette-bone-50) 26%, transparent);
+    --color-hover: color-mix(in oklab, var(--color-accent) 16%, transparent);
+    --color-active: color-mix(in oklab, var(--color-accent) 28%, transparent);
+    --color-focus-ring: var(--palette-brass-400);
+    --color-error: #d97b73;
+    --color-highlight: var(--palette-oxblood-400);
+
+    --shadow-color: 0 0 0;
+  }
+}
+
+@theme {
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-accent-muted: var(--color-accent-muted);
+  --color-neutral: var(--color-neutral);
+  --color-neutral-foreground: var(--color-neutral-foreground);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-inverse: var(--color-text-inverse);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-hover: var(--color-hover);
+  --color-active: var(--color-active);
+  --color-focus-ring: var(--color-focus-ring);
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-error: var(--color-error);
+  --color-highlight: var(--color-highlight);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-elevated: var(--shadow-elevated);
+  --shadow-luxe: var(--shadow-luxe);
+  --shadow-glow-accent: var(--shadow-glow-accent);
+
+  --animate-none: none;
+}
